@@ -19,9 +19,7 @@ impl HashSenha for HashArgon2 {
     }
 
     fn verificar(&self, senha: &str, hash: &str) -> bool {
-        PasswordHash::new(hash)
-            .map(|h| Argon2::default().verify_password(senha.as_bytes(), &h).is_ok())
-            .unwrap_or(false)
+        PasswordHash::new(hash).is_ok_and(|h| Argon2::default().verify_password(senha.as_bytes(), &h).is_ok())
     }
 }
 
