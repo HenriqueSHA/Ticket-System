@@ -25,7 +25,7 @@ use dominio::Erro;
 pub use seguranca::Autenticado;
 
 /// Tempo de validade de um login. Depois disso o usuário precisa entrar de novo.
-pub const DURACAO_SESSAO: Duration = Duration::from_secs(8 * 60 * 60);
+pub const DURACAO_SESSAO: Duration = Duration::from_hours(8);
 
 /// Estado compartilhado por todas as requisições do back.
 #[derive(Clone)]

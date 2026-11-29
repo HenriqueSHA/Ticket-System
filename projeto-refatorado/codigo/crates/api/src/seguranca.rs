@@ -18,15 +18,23 @@ pub struct Autenticado {
 impl FromRequestParts<EstadoApi> for Autenticado {
     type Rejection = FalhaApi;
 
-    async fn from_request_parts(parts: &mut Parts, estado: &EstadoApi) -> Result<Self, Self::Rejection> {
-        let token = parts
-            .headers
-            .get(AUTHORIZATION)
-            .and_then(|v| v.to_str().ok())
-            .and_then(|v| v.strip_prefix(PREFIXO_TOKEN))
-            .ok_or_else(|| Erro::acesso_negado("faça login para continuar"))?;
-        let sessao =
-            estado.sessao_do_token(token).ok_or_else(|| Erro::acesso_negado("sessão expirada. Entre novamente"))?;
-        Ok(Autenticado { sessao, token: token.to_string() })
+    // não faz nada assíncrono: devolve um futuro já pronto
+    fn from_request_parts(
+        parts: &mut Parts,
+        estado: &EstadoApi,
+    ) -> impl Future<Output = Result<Self, Self::Rejection>> + Send {
+        std::future::ready(autenticar(parts, estado))
     }
+}
+
+fn autenticar(parts: &Parts, estado: &EstadoApi) -> Result<Autenticado, FalhaApi> {
+    let token = parts
+        .headers
+        .get(AUTHORIZATION)
+        .and_then(|v| v.to_str().ok())
+        .and_then(|v| v.strip_prefix(PREFIXO_TOKEN))
+        .ok_or_else(|| Erro::acesso_negado("faça login para continuar"))?;
+    let sessao =
+        estado.sessao_do_token(token).ok_or_else(|| Erro::acesso_negado("sessão expirada. Entre novamente"))?;
+    Ok(Autenticado { sessao, token: token.to_string() })
 }

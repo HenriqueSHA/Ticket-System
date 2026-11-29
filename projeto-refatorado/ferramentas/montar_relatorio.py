@@ -167,9 +167,10 @@ def preparar_imagem(origem: pathlib.Path, destino: pathlib.Path) -> None:
     normal = min(MAX_W / w, MAX_H / h)
     girada = min(MAX_W / h, MAX_H / w)
     if w > h and girada > normal * 1.15:
-        img.rotate(90, expand=True).save(destino)
-    else:
-        shutil.copy(origem, destino)
+        img = img.rotate(90, expand=True)
+    # até 1800 px no lado maior (cerca de 220 dpi na página): o documento fica bem menor
+    img.thumbnail((1800, 1800))
+    img.save(destino, optimize=True)
 
 
 def figura(rid: str, num: int, png: pathlib.Path, legenda: str) -> str:

@@ -1,0 +1,5 @@
+# Mesma versão do Rust na máquina de cada um e no CI: uma versão nova do clippy pode trazer
+# regras novas e quebrar o build sem nenhuma mudança no código. Atualize de propósito.
+[toolchain]
+channel = "1.94.0"
+components = ["rustfmt", "clippy"]
