@@ -6,6 +6,7 @@
 <h2>Três contêineres e um banco que também protege as regras</h2>
 <p>Front (páginas) → Back (API e regras) → PostgreSQL. O front não alcança o banco.</p>
 <p><b>Contra venda duplicada:</b> verificação no algoritmo, <b>UPDATE … WHERE situacao = 'LIVRE'</b> dentro da transação e índice único no banco.</p>
+<p><b>No ar:</b> um servidor Amazon EC2 sobe os três contêineres com o mesmo docker compose.</p>
 </div>
 </div>
 <aside>Seção 13: tabelas, SQL com parâmetros (sem injeção de SQL), transações. Rust, Axum, SQLx, Docker Compose.</aside>

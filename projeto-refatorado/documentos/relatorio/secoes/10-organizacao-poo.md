@@ -43,6 +43,8 @@ um assento. A `Aplicacao` é composta pelos cinco serviços.
 
 ## 10.3 Pilares da orientação a objetos
 
+O projeto aplica os quatro pilares: encapsulamento, abstração, herança e polimorfismo.
+
 - **Encapsulamento:** os atributos são privados e só mudam por métodos que conferem as regras.
   Exemplo: a `Venda` só muda de situação por `marcar_cancelada()` ou `marcar_utilizada()`, e o
   `Dinheiro` não aceita valor negativo.
@@ -51,9 +53,12 @@ um assento. A `Aplicacao` é composta pelos cinco serviços.
 - **Polimorfismo:** a mesma chamada `politica.calcular(preco)` executa a regra da inteira ou da
   meia-entrada, conforme o objeto. Os repositórios PostgreSQL e em memória também são usados pelo
   mesmo código, sem que os serviços saibam qual está ativo.
-- **Herança:** Rust não tem herança de classes. Usamos **composição** (o `Evento` contém
-  `DadosEvento`; a `Aplicacao` contém os serviços) e **implementação de interfaces** (`trait`), que
-  é a forma recomendada pela própria linguagem.
+- **Herança:** Rust não tem herança de classes; a herança aparece como **herança de interface e de
+  comportamento** por `trait`. Exemplo: as enumerações `TipoIngresso`, `FormaPagamento` e `StatusVenda`
+  implementam o `trait Codificavel` e **herdam** dele o método `de_codigo`, escrito uma vez só (método
+  padrão). Os repositórios herdam as exigências dos supertraits `Send + Sync`. No lugar de herdar
+  dados, usamos **composição** (o `Evento` contém `DadosEvento`; a `Aplicacao` contém os serviços),
+  que é a forma recomendada pela própria linguagem.
 
 ## 10.4 Princípios SOLID
 

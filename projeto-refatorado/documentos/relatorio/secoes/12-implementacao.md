@@ -120,3 +120,8 @@ cp .env.example .env
 docker compose up -d --build        # sobe db, back e front
 # abrir http://localhost:3000
 ```
+
+Para a avaliação, a aplicação foi publicada na nuvem: um servidor **Amazon EC2** (região de Ohio)
+baixa o código do GitHub, compila as imagens e sobe os três contêineres com o mesmo
+`docker compose`. O endereço público é **http://18.116.237.152**, e o servidor fica no ar até
+02/12/2026.

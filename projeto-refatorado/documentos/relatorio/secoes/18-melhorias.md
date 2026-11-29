@@ -9,5 +9,6 @@
 - Mapa de assentos com setores e formatos livres (desenhado pelo organizador).
 - Busca e filtros de eventos por cidade, data e preço, e paginação das listas.
 - Relatórios com gráficos de vendas por dia e exportação em planilha.
-- Publicação na nuvem (AWS) com domínio próprio, HTTPS e cópias de segurança automáticas do banco.
+- Hospedagem permanente na AWS com domínio próprio, HTTPS, deploy automático pelo pipeline a cada
+  versão aprovada e cópias de segurança automáticas do banco.
 - Aplicativo para celular usando a mesma API REST do back-end.

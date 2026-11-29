@@ -12,5 +12,7 @@
   pelo back, mas com vários servidores de front seria preciso um armazenamento compartilhado.
 - **Mapa de assentos retangular:** cada categoria é uma grade de até 26 fileiras × 30 assentos; salas
   com formato irregular não são representadas.
-- **Hospedagem:** o pipeline já publica as imagens e tem a etapa de implantação por SSH pronta, mas o
-  servidor na nuvem (AWS) ainda não foi criado; a aplicação roda localmente com Docker.
+- **Hospedagem temporária e sem HTTPS:** a aplicação está publicada em um servidor Amazon EC2 só
+  durante o período de avaliação (até 02/12/2026), acessada pelo endereço IP, sem domínio próprio e
+  sem HTTPS. O deploy automático do pipeline ainda não está ligado a esse servidor, e não há cópia de
+  segurança automática do banco.

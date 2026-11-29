@@ -16,6 +16,7 @@
 | Docker e Docker Compose | 29 | Três contêineres (front, back e banco) com um comando só |
 | GitHub e GitHub Actions | — | Versionamento do código e pipeline de CI/CD (formatação, clippy, testes, imagens) |
 | GitHub Container Registry | — | Publicação das imagens do front e do back |
+| Amazon Web Services (EC2) | — | Servidor na nuvem onde a aplicação foi publicada para a avaliação |
 | rustfmt e Clippy | — | Padronização do código e análise estática (modo *pedantic*, avisos tratados como erro) |
 | Graphviz | — | Geração dos fluxogramas e diagramas a partir de arquivos de texto |
 | Visual Studio Code e Claude Code | — | Edição do código e apoio na revisão, testes e documentação |

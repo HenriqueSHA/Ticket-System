@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here ([Keep a Changelog](https://keepachangelog.com)).
 
+## [1.1.1] - 2026-11-28
+
+### Added
+- Temporary AWS deployment (EC2, us-east-2) at http://18.116.237.152 until 2026-12-02.
+- Report and slides cover all four OOP pillars, including inheritance through trait default methods.
+
+### Changed
+- Report sections 11, 12, 17, 18 and 19, the presentation script and the slides now describe the AWS deployment.
+- Pinned the Rust toolchain (1.94.0) and fixed lints from newer clippy.
+- Report images are downscaled so the .docx fits Google Drive uploads.
+
 ## [1.1.0] - 2026-11-24 — refactored version
 
 ### Added

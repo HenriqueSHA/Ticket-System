@@ -25,3 +25,5 @@ ul.pontos { font-size:32px; line-height:1.45; padding-left:40px; }
 .destaque { color:var(--roxo); }
 .cartao, .tela, .numero { animation:entra 600ms ease-out both; animation-delay:calc(var(--i, 0) * 120ms); }
 @keyframes entra { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+.cartoes.quatro { grid-template-columns:1fr 1fr; gap:28px; }
+.cartoes.quatro .cartao { padding:28px 36px; }

@@ -18,8 +18,8 @@ Durante o desenvolvimento foram aplicados os conteúdos da disciplina:
 - vetores (dígitos do CPF), matrizes (mapa de assentos), listas e registros;
 - modularização em sub-algoritmos;
 - validação de entradas e tratamento de erros;
-- orientação a objetos com encapsulamento, abstração e polimorfismo, além de princípios SOLID e
-  padrões de projeto.
+- orientação a objetos com os quatro pilares (encapsulamento, abstração, herança e polimorfismo),
+  além de princípios SOLID e padrões de projeto.
 
 A equipe também praticou persistência com SQL e transações, testes automatizados, versionamento com
 Git e entrega contínua com contêineres. O resultado é um sistema funcional, documentado e pronto para
