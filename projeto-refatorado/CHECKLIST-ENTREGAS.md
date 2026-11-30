@@ -17,6 +17,7 @@ Entrega de tudo em **30/11/2026**.
 - [ ] 2.2 Diagrama de arquitetura (3 contêineres)
 - [ ] 2.3 Diagrama de classes
 - [ ] 2.4 Modelo entidade-relacionamento do banco
+- [ ] 2.6 Diagrama da implantação na AWS
 - [ ] 2.5 15 prints da aplicação (`documentos/relatorio/prints/`)
 
 ## 3. Aplicação

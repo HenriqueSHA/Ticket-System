@@ -2,7 +2,7 @@
 
 Slides: https://claude.ai/artifact/4b5pCjirFK86UyD13tAbNa (fonte em `slides/`; exportável em PDF/PPTX pelo menu Share › Export).
 
-Tempo sugerido: **12 minutos** de apresentação + perguntas. Divisão sugerida (a equipe pode trocar).
+Tempo sugerido: **13 minutos** de apresentação + perguntas. Divisão sugerida (a equipe pode trocar).
 
 | Tempo | Quem | Slide | O que falar |
 |---|---|---|---|
@@ -10,9 +10,11 @@ Tempo sugerido: **12 minutos** de apresentação + perguntas. Divisão sugerida 
 | 1:30–3:00 | Yasmin | 3 | Objetivos e requisitos (seções 4 e 5); decomposição em módulos (seção 6) |
 | 3:00–5:00 | Fellipe | 4–5 | Algoritmo da compra (pseudocódigo + fluxograma 4): decisões em sequência e transação; matriz de assentos com dois laços `PARA` |
 | 5:00–6:30 | Fellipe | 6 | Estruturas de dados (vetor do CPF, matriz, listas, dicionário) e os quatro pilares da POO: encapsulamento, abstração, herança (métodos herdados de `trait`) e polimorfismo (Strategy da meia-entrada) |
-| 6:30–9:30 | Henrique | 7 | **Demonstração ao vivo** (roteiro abaixo) |
-| 9:30–11:00 | Henrique | 8–9 | Arquitetura (3 contêineres), banco e transação contra venda duplicada; testes (55, CI no GitHub) |
-| 11:00–12:00 | Yasmin | 10 | Limitações, melhorias e conclusão |
+| 6:30–7:30 | Henrique | 7 | Stack: linguagens, frameworks, bibliotecas, banco, infraestrutura e ferramentas |
+| 7:30–8:30 | Henrique | 8 | Arquitetura e implantação: AWS EC2, 3 contêineres em redes isoladas, PostgreSQL e transação contra venda duplicada |
+| 8:30–11:30 | Henrique | 9 | **Demonstração ao vivo** (roteiro abaixo) |
+| 11:30–12:15 | Henrique | 10 | Testes (55, CI no GitHub) |
+| 12:15–13:00 | Yasmin | 11 | Limitações, melhorias e conclusão |
 
 ## Demonstração ao vivo (3 minutos)
 

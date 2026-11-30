@@ -1,0 +1,23 @@
+  graph [rankdir=LR nodesep=0.45 ranksep=0.55 compound=true]
+  node [shape=box style="rounded,filled" fillcolor="#ffffff" color="#555555" fontsize=12]
+  U  [label="Usuários\n(navegador)" fillcolor="#dce9fb" color="#2f5fb3"]
+  GH [label="GitHub\nrepositório + CI\n(GitHub Actions)" fillcolor="#f2f2f2" color="#444444"]
+  subgraph cluster_aws {
+    label="AWS — região us-east-2 (Ohio)" fontsize=13 style="rounded,filled" fillcolor="#fff4e5" color="#e08a1e"
+    SG [label="Security Group\nsó porta 80 (HTTP)" shape=note fillcolor="#fdebc8" color="#e08a1e"]
+    subgraph cluster_ec2 {
+      label="EC2 m7i-flex.large · Amazon Linux 2023\nDocker + Docker Compose" fontsize=12 style="rounded,filled" fillcolor="#ffffff" color="#c46a0a"
+      subgraph cluster_f { label="rede frontal" style="rounded,dashed" color="#9db7e0"
+        FRONT [label="front\nRust · Axum · Askama\n:80 → :3000" fillcolor="#e6f0ff" color="#2f5fb3"]
+      }
+      BACK [label="back\nRust · Axum · API REST\n:8080 (interno)" fillcolor="#fdebc8" color="#e08a1e"]
+      subgraph cluster_d { label="rede dados" style="rounded,dashed" color="#9fd19f"
+        DB [label="db\nPostgreSQL 16\nvolume de dados" shape=cylinder fillcolor="#d9f2d9" color="#2e8b3a"]
+      }
+    }
+  }
+  U -> SG [label=" HTTP"]
+  SG -> FRONT
+  FRONT -> BACK [label=" JSON"]
+  BACK -> DB [label=" SQL"]
+  GH -> FRONT [style=dashed label=" git clone +\n docker compose build" lhead=cluster_ec2]

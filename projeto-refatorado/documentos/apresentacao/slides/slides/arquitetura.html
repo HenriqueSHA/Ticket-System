@@ -1,13 +1,11 @@
 <section id="arquitetura">
-<p class="olho">Arquitetura e persistência</p>
-<div class="linha">
-<img class="tela" src="/_blob/64287be9e4432d5fc3edc84cec2ddcc5" alt="Diagrama: navegador, front, back e banco PostgreSQL em redes separadas" style="width:720px; height:824px; --i:0">
-<div class="col">
-<h2>Três contêineres e um banco que também protege as regras</h2>
-<p>Front (páginas) → Back (API e regras) → PostgreSQL. O front não alcança o banco.</p>
-<p><b>Contra venda duplicada:</b> verificação no algoritmo, <b>UPDATE … WHERE situacao = 'LIVRE'</b> dentro da transação e índice único no banco.</p>
-<p><b>No ar:</b> um servidor Amazon EC2 sobe os três contêineres com o mesmo docker compose.</p>
+<p class="olho">Arquitetura e implantação</p>
+<h2>AWS, contêineres e banco</h2>
+<img class="tela" src="/_blob/153a1b32ee621df56b12763b3b58b916" alt="Diagrama: usuários acessam pela porta 80 um servidor Amazon EC2 em Ohio; dentro dele o Docker Compose roda o front, o back e o PostgreSQL em redes separadas; o código vem do GitHub" style="width:1664px; height:420px; --i:0">
+<div class="linha" style="gap:32px; flex:0">
+<div class="col"><p><b>Redes isoladas:</b> o front fala só com o back; só o back chega ao banco.</p></div>
+<div class="col"><p><b>Sem venda duplicada:</b> transação + UPDATE … WHERE situacao = 'LIVRE' + índice único.</p></div>
+<div class="col"><p><b>No ar:</b> http://18.116.237.152, EC2 que se apaga sozinho em 02/12.</p></div>
 </div>
-</div>
-<aside>Seção 13: tabelas, SQL com parâmetros (sem injeção de SQL), transações. Rust, Axum, SQLx, Docker Compose.</aside>
+<aside>Seções 10 e 13 do relatório. A mesma composição roda no notebook com docker compose up. Na AWS, o servidor baixa o código do GitHub, compila as imagens e sobe os três contêineres; só a porta 80 fica aberta.</aside>
 </section>

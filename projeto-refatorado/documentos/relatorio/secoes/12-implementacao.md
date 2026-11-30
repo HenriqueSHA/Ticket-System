@@ -125,3 +125,5 @@ Para a avaliação, a aplicação foi publicada na nuvem: um servidor **Amazon E
 baixa o código do GitHub, compila as imagens e sobe os três contêineres com o mesmo
 `docker compose`. O endereço público é **http://18.116.237.152**, e o servidor fica no ar até
 02/12/2026.
+
+![Implantação na AWS: o servidor EC2 roda os três contêineres em redes separadas e só a porta 80 fica aberta](../diagramas/13-implantacao-aws.png)
